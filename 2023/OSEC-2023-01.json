@@ -23,7 +23,7 @@
           "type": "ECOSYSTEM",
           "events": [
             {
-              "introduced": "2"
+              "introduced": "2.0~alpha5"
             },
             {
               "fixed": "2.1.5"
