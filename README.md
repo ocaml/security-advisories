@@ -22,7 +22,7 @@ In order to quickly process reports, it is great if you can supply:
 
 ## Reporting Vulnerabilities
 
-1. Someone (the *reporter*) reports a security issue to [security@ocaml.org](mailto:security@ocaml.org) or as a private GitHub issue in [ocaml/security-advisories](https://github.com/ocaml/security-advisories) repository.
+1. Someone (the *reporter*) reports a security issue to [security@ocaml.org](mailto:security@ocaml.org).
 2. The *OCaml security team* replies with "we have received your mail, we'll be back within a week" within three working days; "do you want your identity being disclosed to the upstream author and/or general public?"
 3. The *OCaml security team* figures out who (the *responder*) wants to take the issue within the security team.
 4. The *responder* looks at the issue, and if it is valid, it contacts the *upstream maintainer(s)* of the package, and/or the *opam maintainer(s)* or *author(s)* as appropriate (the *maintainer(s)*)
