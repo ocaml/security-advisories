@@ -47,6 +47,6 @@ jobs:
             echo "Advisory is:"
             cat $x.json | jq
             echo "Validating advisory $x.json"
-            osv record lint --collection offline $x.json
+            osv record lint --collection ALL $x.json
             echo "Done with exit code $?"
           done
