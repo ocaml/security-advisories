@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.7.5",
+  "id": "OSEC-2026-27",
+  "modified": "2026-12-23T17:30:00Z",
+  "published": "2026-12-23T17:30:00Z",
+  "summary": "Absolute-form path traversal in cohttp_static_handler",
+  "details": "`Cohttp_static_handler.directory_handler` obtains the request path through `Cohttp.Request.uri` and joins it directly onto the configured document root. Origin-form request targets are normalized by `Uri.resolve`, but absolute-form targets are returned without dot-segment normalization.\n\nPOC:\n\n```sh\ncurl -sk --path-as-is --request-target '\nhttp://example.test/../../../../etc/passwd' -H 'Host: example.test' '\nhttps://example.test/'\n```\n\nWhich creates the following request (note how the request target contains the hostname, not just the path):\n\n```\nGET http://example.test/../../../../etc/passwd HTTP/1.1\n\nHost: example.test\n```\n\nThis request leaves the `..` components intact after Uri.resolve, allowing the filesystem lookup to escape the document root. Normal browser-style origin-form requests do not reproduce the issue.\n\n## Timeline\n\n- 2026-09-15 reported to security@ocaml.org\n- 2026-12-21 release of version 0.17.1",
+  "severity": [
+    {
+      "type": "CVSS_V4",
+      "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/S:N/AU:Y/R:A/V:D/RE:M"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "opam",
+        "name": "cohttp_static_handler",
+        "purl": "pkg:opam/cohttp_static_handler"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "v0.17.1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "v0.15.0",
+        "v0.16.0",
+        "v0.17.0"
+      ],
+      "ecosystem_specific": {
+        "opam_constraint": "cohttp_static_handler {< \"v0.17.1\"}",
+        "affected_bindings": [
+          "Cohttp_static_handler.directory_handler"
+        ]
+      }
+    },
+    {
+      "ranges": [
+        {
+          "type": "GIT",
+          "repo": "https://github.com/janestreet/cohttp_static_handler",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "e18f38b7de016e25c62ab8c85ab7bd5e63934533"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "credits": [
+    {
+      "name": "Sapphire Livingstone",
+      "type": "REPORTER"
+    },
+    {
+      "name": "Sapphire Livingstone",
+      "type": "COORDINATOR"
+    },
+    {
+      "name": "Sapphire Livingstone",
+      "type": "REMEDIATION_DEVELOPER"
+    }
+  ],
+  "database_specific": {
+    "osv": "https://github.com/ocaml/security-advisories/tree/generated-osv/2026/OSEC-2026-27.json",
+    "human_link": "https://github.com/ocaml/security-advisories/tree/main/advisories/2026/OSEC-2026-27.md",
+    "cwe": [
+      "CWE-22"
+    ]
+  }
+}

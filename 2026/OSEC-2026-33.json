@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.7.5",
+  "id": "OSEC-2026-33",
+  "modified": "2026-12-17T13:45:00Z",
+  "published": "2026-12-17T13:45:00Z",
+  "summary": "DNSSec validation bypass (caching DNSKEY that were not signed)",
+  "details": "The dns-resolver with DNSSec enabled answers `dnssec-failed.org`, a zone whose\nDNSKEYs don't match its DS, with NOERROR and the AD flag. Clients trusting AD\n(DANE, SSHFP) would accept forged data from such a zone.\n\n## Root cause\n\nCause: in `resolver/dns_resolver.ml`, `handle_reply` caches the DNSKEY set even\nwhen the DS check fails, then uses it to verify the zone's replies regardless\nof its rank (line 416):\n\n```\n| Ok (`Entry (_, dnskey_set), _) -> Some dnskey_set\n```\n\n## Timeline\n\n- 2026-10-29 Initial report of the issue, including patch\n- 2026-11-02 Reviewed patch\n- 2026-11-03 Merged patch into the main branch\n- 2026-11-03 Release of dns-resolver 10.2.7",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "opam",
+        "name": "dns-resolver",
+        "purl": "pkg:opam/dns-resolver"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "10.2.7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0",
+        "4.3.0",
+        "4.3.1",
+        "4.4.0",
+        "4.4.1",
+        "4.5.0",
+        "4.6.0",
+        "4.6.1",
+        "4.6.2",
+        "4.6.3",
+        "5.0.0",
+        "5.0.1",
+        "6.0.0",
+        "6.0.1",
+        "6.0.2",
+        "6.1.0",
+        "6.1.1",
+        "6.1.2",
+        "6.1.3",
+        "6.1.4",
+        "6.2.0",
+        "6.2.1",
+        "6.2.2",
+        "6.3.0",
+        "6.4.0",
+        "6.4.1",
+        "7.0.0",
+        "7.0.1",
+        "7.0.2",
+        "7.0.3",
+        "8.0.0",
+        "9.0.0",
+        "9.1.0",
+        "10.0.0",
+        "10.1.0",
+        "10.2.0",
+        "10.2.1",
+        "10.2.2",
+        "10.2.3",
+        "10.2.4",
+        "10.2.5",
+        "10.2.6"
+      ],
+      "ecosystem_specific": {
+        "opam_constraint": "dns-resolver {< \"10.2.7\"}"
+      }
+    },
+    {
+      "ranges": [
+        {
+          "type": "GIT",
+          "repo": "https://github.com/mirage/ocaml-dns",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "a830c29c839693fb1cd2cfa5ed0878cf1888e73d"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "credits": [
+    {
+      "name": "Hugo Heuzard",
+      "type": "REPORTER"
+    },
+    {
+      "name": "Hannes Mehnert",
+      "type": "COORDINATOR"
+    },
+    {
+      "name": "Hugo Heuzard",
+      "type": "REMEDIATION_DEVELOPER"
+    },
+    {
+      "name": "Hannes Mehnert",
+      "type": "REMEDIATION_REVIEWER"
+    }
+  ],
+  "database_specific": {
+    "osv": "https://github.com/ocaml/security-advisories/tree/generated-osv/2026/OSEC-2026-33.json",
+    "human_link": "https://github.com/ocaml/security-advisories/tree/main/advisories/2026/OSEC-2026-33.md",
+    "cwe": [
+      "CWE-347"
+    ]
+  }
+}
